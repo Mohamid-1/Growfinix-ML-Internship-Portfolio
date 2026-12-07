@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Local datasets - do not upload raw data
+**/data/raw/
+**/data/interim/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+
+# Notebook temporary files
+**/.ipynb_checkpoints/
+
+# Private credentials
+secrets/
