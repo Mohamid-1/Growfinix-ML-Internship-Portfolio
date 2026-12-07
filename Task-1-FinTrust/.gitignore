@@ -1,0 +1,57 @@
+# --- Secrets / local config ---
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+.venv/
+venv/
+ENV/
+env/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+build/
+dist/
+
+# --- Node / frontend ---
+node_modules/
+frontend/dist/
+.vite/
+*.tsbuildinfo
+
+# --- Generated artifacts (regenerate with scripts/train.py) ---
+artifacts/models/
+artifacts/plots/
+artifacts/reports/
+artifacts/optuna/
+artifacts/logs/
+artifacts/fintrust.db
+artifacts/*.db
+
+# --- Data (keep the labelled synthetic sample; ignore real uploads) ---
+data/uploads/
+data/raw/
+# Third-party datasets are fetched, never committed. UCI's licence is UCI's to
+# grant; the downloader in app/ml/data_ingestion.py retrieves it on demand.
+data/historical/
+*.zip
+
+# --- OS / editor ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+
+# --- Notebooks ---
+.ipynb_checkpoints/

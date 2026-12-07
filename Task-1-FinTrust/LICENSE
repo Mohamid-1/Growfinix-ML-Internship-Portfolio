@@ -1,0 +1,39 @@
+MIT License
+
+Copyright (c) 2026 Mohamid Kasmani
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+ADDITIONAL NOTICE — EDUCATIONAL USE ONLY
+
+FinTrust is an educational decision-support prototype developed for the
+Growfinix internship programme. It is not a credit bureau, lender, credit
+advisory service, or validated underwriting system. Nothing produced by this
+software constitutes a credit decision, approval, denial, or financial advice.
+It must not be used to evaluate real borrowers or to make lending decisions.
+No claim of compliance with any financial, consumer-protection, or data-
+protection regulation (including but not limited to FCRA, ECOA, GDPR, DPDP,
+or RBI guidance) is made or implied. Users are solely responsible for ensuring
+any use complies with applicable law and for obtaining qualified human,
+legal, and model-risk review.
+
+The bundled dataset in data/sample/ is entirely synthetic and contains no real
+borrower information.

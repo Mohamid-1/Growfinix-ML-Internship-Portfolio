@@ -1,0 +1,39 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    container_name: fintrust-backend
+    ports:
+      - "8000:8000"
+    environment:
+      FINTRUST_DEBUG: "false"
+      FINTRUST_RANDOM_SEED: "42"
+      FINTRUST_ARTIFACTS_DIR: /app/artifacts
+      FINTRUST_DATA_DIR: /app/data
+    volumes:
+      # Persist trained models and reports between container restarts.
+      - fintrust-artifacts:/app/artifacts
+    healthcheck:
+      test: ["CMD", "python", "-c",
+             "import urllib.request,sys;sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health',timeout=3).status==200 else 1)"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: .
+      dockerfile: frontend/Dockerfile
+    container_name: fintrust-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  fintrust-artifacts:

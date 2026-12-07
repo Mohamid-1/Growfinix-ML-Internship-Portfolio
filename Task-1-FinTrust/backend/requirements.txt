@@ -1,0 +1,33 @@
+# FinTrust backend dependencies.
+#
+# Two layers:
+#   requirements.txt       compatible ranges   -> used by Docker / CI
+#   requirements-lock.txt  exact pins          -> the verified reference env
+#
+# Verified together on 2026-12-07: Python 3.13.18, Linux x86_64, xgboost 3.4.1,
+# scikit-learn 1.6.1, shap 0.54.1, optuna 5.1.0. See docs/BUILD_STATUS.md.
+
+# --- Web API ---
+fastapi>=0.115,<1.0
+uvicorn[standard]>=0.30,<1.0
+pydantic>=2.8,<3.0
+pydantic-settings>=2.4,<3.0
+python-multipart>=0.0.9
+
+# --- Data / ML ---
+pandas>=2.2,<3.0
+numpy>=1.26,<3.0
+scikit-learn>=1.6,<2.0        # >=1.6 required: FrozenEstimator is used for calibration
+xgboost>=2.1,<4.0
+shap>=0.46,<1.0
+optuna>=4.0,<6.0
+joblib>=1.4,<2.0
+matplotlib>=3.8,<4.0
+
+# --- Excel ingestion (UCI "Default of Credit Card Clients" ships as .xls) ---
+xlrd>=2.0,<3.0                # required to read legacy .xls workbooks
+openpyxl>=3.1,<4.0            # modern .xlsx workbooks
+
+# --- Testing ---
+pytest>=8.0,<10.0
+httpx>=0.27,<1.0

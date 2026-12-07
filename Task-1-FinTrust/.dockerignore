@@ -1,0 +1,35 @@
+# Keep Docker build contexts small and secret-free.
+.git
+.gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Node
+node_modules/
+frontend/dist/
+frontend/node_modules/
+
+# Generated artifacts (pipelines regenerate these)
+artifacts/models/
+artifacts/plots/
+artifacts/reports/
+artifacts/optuna/
+artifacts/logs/
+artifacts/*.db
+
+# Local/private data
+data/uploads/
+data/raw/
+.env
+.env.*
+
+# Docs images are not needed inside runtime images
+docs/screenshots/
+*.zip
