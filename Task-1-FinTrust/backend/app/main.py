@@ -10,7 +10,7 @@ from fastapi.responses import FileResponse
 from app.core.config import settings
 from app.core.logging_config import get_logger
 from app.services import registry
-from app.api import datasets, models, predictions, training
+from app.api import analytics, datasets, models, predictions, training
 
 logger = get_logger(__name__)
 
@@ -36,6 +36,7 @@ app.include_router(datasets.router)
 app.include_router(training.router)
 app.include_router(models.router)
 app.include_router(predictions.router)
+app.include_router(analytics.router)
 
 
 @app.get("/health", tags=["system"])

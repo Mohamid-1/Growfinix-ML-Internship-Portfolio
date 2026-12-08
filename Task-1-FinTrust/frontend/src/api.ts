@@ -162,6 +162,135 @@ export interface LocalExplanation {
   explanation_target?: string
 }
 
+
+/* ---------- portfolio analytics ---------- */
+
+export interface AnalyticsKpi {
+  key: string
+  label: string
+  value: number | null
+  format: 'int' | 'pct' | 'currency'
+  sub: string
+  available: boolean
+  currency_symbol?: string | null
+}
+
+export interface SegmentRow {
+  segment: string
+  count: number
+  share: number | null
+  actual_default_rate: number | null
+  avg_probability: number | null
+  range?: [number, number] | null
+  threshold_low?: number | null
+  threshold_high?: number | null
+}
+
+export interface ProbabilityBin {
+  bin_start: number
+  bin_end: number
+  label: string
+  count: number
+  mean_probability: number | null
+  actual_defaults?: number
+  actual_repaid?: number
+}
+
+export interface AnalyticsPayload {
+  dataset_id: string
+  dataset_name: string
+  run_id: string
+  champion_label: string
+  threshold: number
+  n_rows: number
+  n_columns: number
+  has_target: boolean
+  kpis: AnalyticsKpi[]
+  availability: {
+    avg_utilization: boolean
+    avg_dti: boolean
+    avg_outstanding_balance: boolean
+    delinq: boolean
+    utilization_basis: string | null
+    reasons: Record<string, string>
+  }
+  default_split: Array<{ name: string; value: number; share: number | null }> | null
+  risk_segments: SegmentRow[]
+  financial_segments: Record<string, SegmentRow[]>
+  probability_distribution: ProbabilityBin[]
+  predicted_default_count: number
+  predicted_default_rate: number | null
+  n_clipped_probabilities: number
+  probability_display_note: string
+  delinquency: {
+    share_ever_late: number | null
+    share_30_plus: number | null
+    share_90_plus: number | null
+    mean_worst_status: number | null
+    default_rate_never_late: number | null
+    default_rate_ever_late: number | null
+  } | null
+  repayment: {
+    measurable_rows: number
+    share_full_or_over: number | null
+    share_under_half: number | null
+    median_coverage: number | null
+  } | null
+  histograms: Record<string, { bin_edges: number[]; counts: number[] }>
+  risk_bands: Array<{ name: string; low: number | null; high: number | null }>
+  notes: string[]
+  dataset_origin?: string
+  is_synthetic?: boolean | null
+  dataset_source?: string | null
+  run_trained_on_this_dataset?: boolean
+  run_training_dataset?: string | null
+  model_test_metrics?: Metrics
+  model_split?: Record<string, { rows: number; default_rate: number; positive_count: number; negative_count: number }>
+  human_review_notice: string
+  scored_by: {
+    run_id: string
+    champion: string | null
+    champion_label: string | null
+    calibration: string | null
+    note: string
+  }
+}
+
+export interface BorrowerRow {
+  borrower_ref: string
+  probability: number | null
+  risk_band: string
+  actual_outcome: 'Default' | 'Repaid' | null
+  utilization: number | null
+  dti: number | null
+  outstanding_balance: number | null
+  delinq_max: number | null
+}
+
+export interface BorrowerPage {
+  dataset_id: string
+  run_id: string
+  page: number
+  page_size: number
+  pages: number
+  total: number
+  total_unfiltered: number
+  columns: Array<{ key: string; label: string; type: string }>
+  rows: BorrowerRow[]
+  privacy: { pseudonymous: boolean; note: string; human_review_notice: string }
+}
+
+export interface BorrowerQuery {
+  run_id?: string
+  page?: number
+  page_size?: number
+  search?: string
+  band?: string
+  outcome?: 'default' | 'repaid' | 'all'
+  sort?: string
+  direction?: 'asc' | 'desc'
+}
+
 class ApiError extends Error {
   status: number
   detail: unknown
@@ -234,6 +363,20 @@ export const api = {
   sampleRecords: (limit = 8) =>
     request<{ records: Array<{ record_ref: string; features: Record<string, number | null> }> }>(
       `/api/predictions/samples/test-records?limit=${limit}`),
+
+  // Analytics
+  analytics: (datasetId: string, runId?: string) =>
+    request<AnalyticsPayload>(
+      `/api/analytics/${datasetId}${runId ? `?run_id=${encodeURIComponent(runId)}` : ''}`),
+  borrowers: (datasetId: string, q: BorrowerQuery = {}) => {
+    const params = new URLSearchParams()
+    Object.entries(q).forEach(([k, v]) => {
+      if (v !== undefined && v !== null && v !== '') params.set(k, String(v))
+    })
+    const qs = params.toString()
+    return request<BorrowerPage>(
+      `/api/analytics/${datasetId}/borrowers${qs ? `?${qs}` : ''}`)
+  },
 
   plotUrl: (plotPath: string) => `/api/models/plots/${plotPath}`,
 }

@@ -41,7 +41,7 @@ dashboard.
 | Global + per-record SHAP explanations | `backend/app/ml/explain.py` |
 | FastAPI REST backend with background training jobs | `backend/app/` |
 | React + TypeScript dashboard (10 pages) | `frontend/src/` |
-| 128 automated backend tests | `backend/tests/` |
+| 148 automated backend tests | `backend/tests/` |
 
 ---
 
@@ -337,7 +337,7 @@ docker compose up --build
 ### Tests
 
 ```bash
-cd backend  && python -m pytest tests/ -q       # 128 tests
+cd backend  && python -m pytest tests/ -q       # 148 tests
 cd frontend && npm run lint                      # ESLint, 0 warnings
 cd frontend && npx tsc -b && npm run build       # typecheck + production build
 ```
@@ -349,6 +349,7 @@ cd frontend && npx tsc -b && npm run build       # typecheck + production build
 | Page | What it does |
 |---|---|
 | **Overview** | Live API status, dataset count, champion model, real test metrics, next steps. |
+| **Portfolio Analytics** | The analytics dashboard: filter rail, six KPIs, eight chart panels (risk bands, outcome donut, financial segments, model comparison, PD distribution, SHAP, delinquency, calibration), and a server-paginated borrower table with CSV export. Every figure is aggregated server-side from the selected dataset scored by the selected run — see [`docs/DASHBOARD_REDESIGN.md`](docs/DASHBOARD_REDESIGN.md). |
 | **Dataset Studio** | Generate synthetic data or upload CSV; view validation, mapping, profile, correlations, sample rows. |
 | **Feature Lab** | Every engineered feature with formula, timing, source columns and caveats. |
 | **Model Training** | Choose dataset, models, Optuna trials, seed, split sizes, calibration; watch live logs from the background job. |
@@ -449,7 +450,7 @@ quantifies with user-controlled, clearly-illustrative cost weights.
 
 Base URL `http://localhost:8000`. Interactive OpenAPI docs at `/docs`.
 
-All 22 endpoint operations (21 paths — `/api/datasets/{id}` serves GET and DELETE).
+All 24 endpoint operations (23 paths — `/api/datasets/{id}` serves GET and DELETE).
 **None of them are authenticated** — see
 [`docs/SECURITY.md`](docs/SECURITY.md) before exposing this anywhere.
 
@@ -465,6 +466,8 @@ All 22 endpoint operations (21 paths — `/api/datasets/{id}` serves GET and DEL
 | GET | `/api/datasets/{id}/preview` | **Column names and dtypes only — never row values** |
 | GET | `/api/datasets/{id}/retention` | What is retained vs discarded |
 | GET | `/api/datasets/{id}/availability` | Whether the canonical training file is present |
+| GET | `/api/analytics/{dataset_id}` | Portfolio aggregates for a dataset under one run |
+| GET | `/api/analytics/{dataset_id}/borrowers` | Paged scored records — derived fields only |
 | DELETE | `/api/datasets/{id}` | Purge dataset record + retained canonical frame |
 | POST | `/api/training/run` | Start background training run |
 | GET | `/api/training` | List runs |
@@ -640,7 +643,7 @@ Read: [`docs/RESPONSIBLE_LENDING.md`](docs/RESPONSIBLE_LENDING.md)
 
 ## 17. Testing and known limitations
 
-**Verified in this environment:** 128 backend tests collected (127 pass, 1 expected failure); ESLint, TypeScript typecheck and
+**Verified in this environment:** 148 backend tests collected (147 pass, 1 expected failure); ESLint, TypeScript typecheck and
 the Vite production build all succeed; the full UI flow (generate data → train → compare
 → score → explain → threshold) was driven in a headless browser with zero console errors;
 and a genuine historical training run on 30,000 real UCI records completed end-to-end.
@@ -664,16 +667,12 @@ See [`docs/TEST_REPORT.md`](docs/TEST_REPORT.md) for the exact commands and outc
 
 ## 18. AI collaboration (Gemini & ChatGPT)
 
-- **ChatGPT review — COMPLETED (7 December 2026):** model behaviour, SHAP interpretation,
-  Optuna workflow and custom transformer design were reviewed. The review record is in
-  [`docs/evidence/CHATGPT_REVIEW_2026-12-07.md`](docs/evidence/CHATGPT_REVIEW_2026-12-07.md).
-- **Gemini review — PENDING:** the feature-brainstorming and SHAP-interpretation prompt is
-  ready in [`docs/evidence/GEMINI_REVIEW_PROMPT_2026-12-07.md`](docs/evidence/GEMINI_REVIEW_PROMPT_2026-12-07.md).
-  Gemini must actually return its review and a screenshot must be captured before this item
-  can be marked complete. No Gemini output is claimed or fabricated.
+The internship brief names Gemini and ChatGPT for supporting engineering reviews. FinTrust
+ships the full prompt library and evidence-log templates, but **neither review has been
+run**, so both are marked **PENDING USER ACTION**. No AI output is claimed or fabricated.
 
-→ [`docs/AI_COLLABORATION_GUIDE.md`](docs/AI_COLLABORATION_GUIDE.md) — safe-input rules,
-   review prompts, and evidence-capture instructions.
+→ [`docs/AI_COLLABORATION_GUIDE.md`](docs/AI_COLLABORATION_GUIDE.md) — prompts,
+   evidence capture instructions, and blank result logs.
 
 ---
 

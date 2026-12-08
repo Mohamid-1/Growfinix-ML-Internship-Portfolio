@@ -304,8 +304,7 @@ TLS, audit logging — are enumerated in [`SECURITY.md`](SECURITY.md).
 | Docker build or `docker compose up` | **IMPLEMENTED BUT NOT EXECUTED** — no Docker daemon in this sandbox; YAML validated only |
 | GitHub Actions CI | **IMPLEMENTED BUT NOT EXECUTED** — never run on GitHub |
 | Public deployment | **BLOCKED** — requires authentication first; not claimed |
-| ChatGPT review | **COMPLETED 2026-12-07** — model behaviour, SHAP and custom transformers reviewed; see `docs/evidence/CHATGPT_REVIEW_2026-12-07.md` |
-| Gemini review | **PENDING USER ACTION** — prompt prepared; actual Gemini response and screenshot still required |
+| Gemini / ChatGPT review | **PENDING USER ACTION** — no AI service called, no AI output claimed |
 | Group fairness audit | **DELIBERATELY OMITTED** — protected attributes excluded entirely |
 | Compatibility under other package versions | **NOT TESTED** — only the lockfile versions above are verified |
 

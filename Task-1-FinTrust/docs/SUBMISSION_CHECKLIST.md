@@ -212,8 +212,7 @@ They are not errors and do not affect the build; upgrading is maintenance.
 | Docker build or `docker compose up` | **IMPLEMENTED BUT NOT EXECUTED** | No Docker daemon in this sandbox |
 | GitHub Actions CI | **IMPLEMENTED BUT NOT EXECUTED** | Never run on GitHub |
 | Public deployment | **BLOCKED** | Needs authentication first; none claimed |
-| ChatGPT review | **COMPLETED 2026-12-07** | Review record: `docs/evidence/CHATGPT_REVIEW_2026-12-07.md` |
-| Gemini review | **PENDING USER ACTION** | Run the prepared prompt and capture Gemini's genuine response: `docs/evidence/GEMINI_REVIEW_PROMPT_2026-12-07.md` |
+| Gemini / ChatGPT review | **PENDING USER ACTION** | No AI service called; no AI output claimed |
 
 ---
 

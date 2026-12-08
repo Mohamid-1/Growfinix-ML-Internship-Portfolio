@@ -4,6 +4,7 @@ import { api, HealthResponse } from './api'
 import { Loading } from './components/ui'
 
 const Overview = lazy(() => import('./pages/Overview'))
+const PortfolioDashboard = lazy(() => import('./pages/PortfolioDashboard'))
 const DatasetStudio = lazy(() => import('./pages/DatasetStudio'))
 const FeatureLab = lazy(() => import('./pages/FeatureLab'))
 const ModelTraining = lazy(() => import('./pages/ModelTraining'))
@@ -17,6 +18,7 @@ const About = lazy(() => import('./pages/About'))
 const NAV = [
   { section: 'Analyse' },
   { to: '/', label: 'Overview', icon: 'M3 3v18h18M7 15l4-6 4 3 5-7' },
+  { to: '/analytics', label: 'Portfolio Analytics', icon: 'M3 3v18h18M7 14l3-4 3 2 4-6M7 18h10' },
   { to: '/dataset', label: 'Dataset Studio', icon: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12' },
   { to: '/features', label: 'Feature Lab', icon: 'M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6' },
   { section: 'Model' },
@@ -134,6 +136,7 @@ export default function App() {
           <Suspense fallback={<Loading />}>
             <Routes>
               <Route path="/" element={<Overview />} />
+              <Route path="/analytics" element={<PortfolioDashboard />} />
               <Route path="/dataset" element={<DatasetStudio />} />
               <Route path="/features" element={<FeatureLab />} />
               <Route path="/training" element={<ModelTraining />} />

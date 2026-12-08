@@ -53,7 +53,7 @@ Vite dev server ──proxy──▶ FastAPI (Uvicorn)
                 <tr><td><strong>Python / ML</strong></td><td className="small">Scikit-Learn, Pandas, NumPy, XGBoost, SHAP, Optuna, Joblib</td></tr>
                 <tr><td><strong>API</strong></td><td className="small">FastAPI, Pydantic v2, Uvicorn, SQLite metadata</td></tr>
                 <tr><td><strong>Frontend</strong></td><td className="small">React 18, TypeScript, Vite, React Router, Recharts</td></tr>
-                <tr><td><strong>Testing</strong></td><td className="small">pytest (backend, 128 tests), ESLint, tsc typecheck, Vite production build</td></tr>
+                <tr><td><strong>Testing</strong></td><td className="small">pytest (backend, 148 tests), ESLint, tsc typecheck, Vite production build</td></tr>
                 <tr><td><strong>Packaging</strong></td><td className="small">Docker, docker-compose, GitHub Actions CI</td></tr>
               </tbody>
             </table>

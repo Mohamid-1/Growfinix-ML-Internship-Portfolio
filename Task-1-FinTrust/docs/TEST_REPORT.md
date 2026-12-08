@@ -18,7 +18,7 @@ cd backend
 python -m pytest tests/ -q -p no:warnings
 ```
 
-**Result: 127 passed, 1 xfailed, 0 failed** (≈ 5.9 s)
+**Result: 147 passed, 1 xfailed, 0 failed** (≈ 9.4 s)
 
 The single `xfail` is deliberate and documented — see §1.2.
 
@@ -39,7 +39,8 @@ The single `xfail` is deliberate and documented — see §1.2.
 | `test_security_posture.py` | 5 (+1 xfail) | Documents that **no route has an auth dependency**, CORS is `["*"]`, `/health` stays open, error bodies leak no tracebacks or paths, and `DELETE /api/datasets/{id}` is anonymously reachable |
 | `test_availability.py` | 16 | Dataset-availability contract: `ok` / `dataset_not_found` / `no_stored_path` / `canonical_file_missing` / `wrong_format` / `empty_file`; `POST /api/training/run` returns **409 with instructions** on a missing canonical frame; list/detail/`/availability` expose the flags; historical models still load, score and serve cached global SHAP with the source data removed; sample-record picker degrades with 409 rather than 500 |
 | `test_run_metadata.py` | 8 | Run timestamps are UTC ISO-8601; `created_at <= updated_at` for **every** stored run (the regression that shipped); explicit `active_run_id` wins over recency; a dangling or incomplete selection falls back safely; same-second runs resolve deterministically |
-| **Total** | **128** | **127 passed, 1 xfailed** |
+| `test_analytics.py` | 20 | Portfolio analytics: KPIs equal independent recomputation, band thresholds match the model, segments and histogram cover every row, DTI reported unavailable without income, probabilities clipped for display, borrower endpoint exposes derived fields only, provenance describes the dataset not the run |
+| **Total** | **148** | **147 passed, 1 xfailed** |
 
 ### 1.2 The one expected failure (`xfail`)
 
@@ -275,5 +276,4 @@ Skips are deliberate, not hidden failures.
 | Docker build / `docker compose up` | **IMPLEMENTED BUT NOT EXECUTED** | No Docker daemon in this sandbox. Dockerfiles and compose file written and YAML-validated only. |
 | GitHub Actions CI | **IMPLEMENTED BUT NOT EXECUTED** | Workflow YAML written and validated; never run on GitHub. |
 | Public deployment | **PENDING USER ACTION** | Out of scope. **Requires authentication first** — see `SECURITY.md`. |
-| ChatGPT review | **COMPLETED 2026-12-07** | Model behaviour, SHAP and custom transformer review recorded in `docs/evidence/CHATGPT_REVIEW_2026-12-07.md`. |
-| Gemini review | **PENDING USER ACTION** | Ready-to-run prompt exists; actual Gemini response and screenshot still required. |
+| Gemini / ChatGPT review | **PENDING USER ACTION** | Guides and evidence-log templates exist; no AI service was called and no AI output is claimed. |

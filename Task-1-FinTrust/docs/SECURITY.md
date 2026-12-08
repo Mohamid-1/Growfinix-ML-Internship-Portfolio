@@ -30,7 +30,7 @@ claim against the code.
 
 ### 2.1 No authentication on any endpoint
 
-Every one of the 22 routes is anonymous. There is no `Depends(...)` auth dependency
+Every one of the 24 routes is anonymous. There is no `Depends(...)` auth dependency
 anywhere in `backend/app/api/`. Anyone who can reach the port can:
 
 - `POST /api/datasets/upload` — upload arbitrary CSVs, consuming disk

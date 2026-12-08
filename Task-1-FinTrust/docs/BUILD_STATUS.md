@@ -27,7 +27,7 @@ was actually executed versus what was authored but never run.
 ### Commands actually run in this environment
 
 ```bash
-python -m pytest tests/ -q                     # 127 passed, 1 xfailed
+python -m pytest tests/ -q                     # 147 passed, 1 xfailed
 npm ci                                         # clean lockfile install, 217 packages
 npm run lint                                   # eslint --max-warnings 0 → clean
 npx tsc -b                                     # 0 errors
@@ -174,6 +174,24 @@ Docs present: `ARCHITECTURE.md`, `DATASET_CARD.md`, `MODEL_CARD.md`,
     explicit `settings.active_run_id`; the historical timestamps were repaired to match the
     measured 206.24 s duration. Pinned by `tests/test_run_metadata.py` (8 tests).
 
+24. **Bin mean probability used a boolean mask.** ``bucket`` is a boolean array, so
+    ``bucket.mean()`` returned the *share of rows in the bin* (always 1.0) rather than the
+    mean predicted probability. The calibration chart therefore appeared to show predicted
+    PD collapsing to zero while observed default rose — it looked like the model was
+    inverted. Fixed to ``probs[bucket].mean()``; two tests pin it.
+25. **Provenance was read from the run, not the dataset.** The analytics payload copied
+    ``is_synthetic`` from the active run's manifest, so the synthetic demo dataset was
+    labelled "Observed public dataset — Taiwan 2005" whenever the historical run was
+    active. Now read from the dataset record, with an explicit
+    ``run_trained_on_this_dataset`` flag so cross-dataset scoring is disclosed rather than
+    implied.
+26. **Negative utilization from credit balances.** ``bill_amt_1 / credit_limit`` is
+    negative when the statement balance is a credit. Clipped to zero — a credit balance is
+    zero utilization, not negative utilization.
+27. **Tautological "predicted default rate" inside risk bands.** Bands are cut on
+    probability, so a predicted-default rate at a fixed threshold is 0 or 1 by
+    construction. Removed from the band table; mean predicted PD is shown instead.
+
 ---
 
 ## 5. Test counts
@@ -193,12 +211,13 @@ Docs present: `ARCHITECTURE.md`, `DATASET_CARD.md`, `MODEL_CARD.md`,
 | `test_security_posture.py` | 5 (+1 xfail) | pass |
 | `test_availability.py` | 16 | pass |
 | `test_run_metadata.py` | 8 | pass |
-| **Total** | **128** | **127 passed, 1 xfailed** |
+| `test_analytics.py` | 20 | pass |
+| **Total** | **148** | **147 passed, 1 xfailed** |
 
-Verified with `python -m pytest tests/ -q -p no:warnings` → `127 passed, 1 xfailed in 5.90s`.
-From a fresh extraction of the delivered ZIP (no frontend build): `121 passed, 6 skipped, 1 xfailed`.
+Verified with `python -m pytest tests/ -q -p no:warnings` → `147 passed, 1 xfailed in 9.40s`.
+From a fresh extraction of the delivered ZIP (no frontend build): `141 passed, 6 skipped, 1 xfailed`.
 
-**Why the two numbers differ.** The six skips are `test_static_serving.py`, which asserts the production single-origin setup and cannot run until `frontend/dist` exists. They are *skips*, not failures: a fresh ZIP has no `node_modules` and no build output. Running `npm ci && npm run build` in `frontend/` makes all six pass, after which the ZIP suite reports **127 passed, 1 xfailed** — identical to the built workspace.
+**Why the two numbers differ.** The six skips are `test_static_serving.py`, which asserts the production single-origin setup and cannot run until `frontend/dist` exists. They are *skips*, not failures: a fresh ZIP has no `node_modules` and no build output. Running `npm ci && npm run build` in `frontend/` makes all six pass, after which the ZIP suite reports **147 passed, 1 xfailed** — identical to the built workspace.
 
 The one `xfail` is intentional: it documents that `DELETE /api/datasets/{id}` is reachable
 without authentication. It will pass as an ordinary test once auth is added. See `SECURITY.md`.
@@ -214,8 +233,8 @@ without authentication. It will pass as an ordinary test once auth is added. See
 | UCI real dataset download + training | **EXECUTED AND VERIFIED** | Downloaded (5.5 MB ZIP → `.xls`), parsed with `header=1, engine="xlrd"`, trained and evaluated → run `6f3679cd4b78`, test PR-AUC 0.5504 |
 | GitHub Actions CI | **IMPLEMENTED BUT NOT EXECUTED** | `ci.yml` written and YAML-validated; has never run on GitHub |
 | Deployment | **PENDING USER ACTION** | No hosting credentials; no deployment is claimed |
-| Gemini review | **PENDING USER ACTION** | Ready-to-run prompt in `docs/evidence/GEMINI_REVIEW_PROMPT_2026-12-07.md`; actual Gemini response and screenshot still required |
-| ChatGPT review | **COMPLETED 2026-12-07** | Model behaviour, SHAP and custom transformer review recorded in `docs/evidence/CHATGPT_REVIEW_2026-12-07.md` |
+| Gemini review | **PENDING USER ACTION** | Prompts ready in `AI_COLLABORATION_GUIDE.md` |
+| ChatGPT review | **PENDING USER ACTION** | Prompts ready in `AI_COLLABORATION_GUIDE.md` |
 | Group fairness audit | **DELIBERATELY OMITTED** | Protected attributes are excluded from predictors entirely, so no lawful subgroup labels exist in the model frame |
 
 ---
@@ -231,7 +250,7 @@ file count and size of the delivered ZIP.
 cd FinTrust
 python -m venv .venv && source .venv/bin/activate
 pip install -r backend/requirements.txt
-cd backend && python -m pytest tests/ -q          # expect 127 passed, 1 xfailed
+cd backend && python -m pytest tests/ -q          # expect 147 passed, 1 xfailed
 cd .. && python scripts/train.py --rows 3000 --trials 12 --seed 42
 cd backend && uvicorn app.main:app --port 8000 &
 cd ../frontend && npm install && npm run dev
@@ -245,8 +264,8 @@ manifest is the ground truth for reported numbers.
 - Run the GitHub Actions workflow once on a real repository to convert CI from
   IMPLEMENTED BUT NOT EXECUTED to EXECUTED AND VERIFIED.
 - Run `docker compose up` on a machine with a Docker daemon.
-- Complete the Gemini feature-brainstorming and SHAP review; ChatGPT review is recorded in `docs/evidence/CHATGPT_REVIEW_2026-12-07.md`.
+- Complete the Gemini/ChatGPT review prompts and paste results into the evidence log.
 - Add out-of-time splitting when an origination date exists.
 - Add a fairness-audit workflow behind explicit authorisation.
 - Add drift monitoring for a deployed model.
-- Complete the Gemini review and capture its genuine response/screenshot; the ChatGPT review is complete.
+- Complete the Gemini and ChatGPT reviews and fill in the evidence logs.
